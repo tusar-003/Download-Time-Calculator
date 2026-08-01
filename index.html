@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#05060a">
+
+    <!-- SEO -->
+    <title>Download Time Calculator — Estimate Download Times Instantly</title>
+    <meta name="description" content="Calculate exactly how long your downloads will take based on your internet speed. Free, accurate, private — runs entirely in your browser.">
+    <meta name="keywords" content="download time calculator, download speed, file size, time to download, mbps calculator">
+    <meta name="author" content="Download Time Calculator">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Download Time Calculator">
+    <meta property="og:description" content="Calculate exactly how long your downloads will take based on your internet speed. Free, accurate, and completely private.">
+    <meta property="og:site_name" content="Download Time Calculator">
+    <meta property="og:image" content="icon.svg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Download Time Calculator">
+    <meta name="twitter:description" content="Estimate download times instantly with professional accuracy.">
+
+    <!-- Icons -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%230b0b14'/%3E%3Cpath d='M56 16 28 58h17l-4 26 29-40H52z' fill='url(%23g)'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <!-- PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JS -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+    <!-- ================= BACKGROUND LAYERS ================= -->
+
+    <div class="bg" aria-hidden="true">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise"></div>
+        <div class="mouse-light"></div>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero" aria-labelledby="hero-title">
+
+            <span class="hero-float hero-float-1" aria-hidden="true">⚡</span>
+            <span class="hero-float hero-float-2" aria-hidden="true">📦</span>
+            <span class="hero-float hero-float-3" aria-hidden="true">🚀</span>
+
+            <div class="hero-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                Free · Accurate · Privacy First
+            </div>
+
+            <h1 id="hero-title">
+                Download Time
+                <span class="gradient-text">Calculator</span>
+            </h1>
+
+            <p class="hero-sub">
+                Calculate download times instantly with professional accuracy.
+                No sign-ups, no uploads — everything runs right in your browser.
+            </p>
+
+            <div class="hero-features">
+                <span class="pill">✓ Free forever</span>
+                <span class="pill">✓ Professional accuracy</span>
+                <span class="pill">✓ 100% private</span>
+            </div>
+
+        </section>
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <div class="dashboard" id="calculator">
+
+            <!-- ================= LEFT PANEL ================= -->
+
+            <section class="card calculator-card" aria-label="Download calculator">
+
+                <!-- File Size -->
+
+                <div class="input-group">
+
+                    <div class="field-row">
+
+                        <div class="field">
+
+                            <input
+                                type="number"
+                                id="fileSize"
+                                placeholder=" "
+                                min="0"
+                                step="0.01"
+                                inputmode="decimal"
+                                aria-label="File size"
+                            >
+
+                            <label class="float-label" for="fileSize">
+                                <span class="label-icon" aria-hidden="true">📦</span>
+                                File size
+                            </label>
+
+                            <div class="unit-wrap">
+                                <select id="fileUnit" aria-label="File size unit">
+                                    <option>Bytes</option>
+                                    <option>KB</option>
+                                    <option>MB</option>
+                                    <option selected>GB</option>
+                                    <option>TB</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button id="chooseFile" class="file-btn" type="button">
+                            📁 Choose File
+                        </button>
+
+                    </div>
+
+                    <p id="fileName" class="file-chip" hidden></p>
+
+                </div>
+
+                <!-- Internet Speed -->
+
+                <div class="input-group">
+
+                    <div class="field">
+
+                        <input
+                            type="number"
+                            id="internetSpeed"
+                            placeholder=" "
+                            min="0"
+                            step="0.01"
+                            inputmode="decimal"
+                            aria-label="Internet speed"
+                        >
+
+                        <label class="float-label" for="internetSpeed">
+                            <span class="label-icon" aria-hidden="true">🌐</span>
+                            Internet speed
+                        </label>
+
+                        <div class="unit-wrap">
+                            <select id="speedUnit" aria-label="Speed unit">
+                                <option>Kbps</option>
+                                <option selected>Mbps</option>
+                                <option>Gbps</option>
+                                <option>KB/s</option>
+                                <option>MB/s</option>
+                                <option>GB/s</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Network Efficiency -->
+
+                <div class="input-group">
+
+                    <div class="slider-head">
+                        <label for="efficiency">
+                            ⚙️ Network Efficiency
+                        </label>
+                        <output id="efficiencyValue" for="efficiency">95%</output>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="efficiency"
+                        min="50"
+                        max="100"
+                        value="95"
+                        step="1"
+                        aria-label="Network efficiency percentage"
+                    >
+
+                    <div class="range-labels">
+                        <span>50%</span>
+                        <span>100%</span>
+                    </div>
+
+                </div>
+
+                <!-- Presets -->
+
+                <div class="input-group" role="group" aria-label="Quick speed presets">
+
+                    <div class="group-title">🚀 Quick Presets</div>
+
+                    <div class="presets">
+
+                        <button class="preset" data-speed="20" type="button" aria-pressed="false">
+                            <span class="preset-icon" aria-hidden="true">📶</span>
+                            <span class="preset-name">4G</span>
+                            <span class="preset-speed">20 Mbps</span>
+                        </button>
+
+                        <button class="preset" data-speed="100" type="button" aria-pressed="false">
+                            <span class="preset-icon" aria-hidden="true">🏠</span>
+                            <span class="preset-name">WiFi</span>
+                            <span class="preset-speed">100 Mbps</span>
+                        </button>
+
+                        <button class="preset" data-speed="500" type="button" aria-pressed="false">
+                            <span class="preset-icon" aria-hidden="true">⚡</span>
+                            <span class="preset-name">Fiber</span>
+                            <span class="preset-speed">500 Mbps</span>
+                        </button>
+
+                        <button class="preset" data-speed="1000" type="button" aria-pressed="false">
+                            <span class="preset-icon" aria-hidden="true">🚀</span>
+                            <span class="preset-name">Gigabit</span>
+                            <span class="preset-speed">1 Gbps</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= RIGHT PANEL ================= -->
+
+            <section class="card result-card" aria-label="Download estimation results">
+
+                <div class="result-header">
+
+                    <h2>Estimated Time</h2>
+
+                    <p id="resultStatus" role="status" aria-live="polite">Live calculation</p>
+
+                </div>
+
+                <!-- Progress Ring -->
+
+                <div class="ring-wrap">
+
+                    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+                        <defs class="ring-svg-defs">
+                            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6366f1"></stop>
+                                <stop offset="55%" stop-color="#a855f7"></stop>
+                                <stop offset="100%" stop-color="#22d3ee"></stop>
+                            </linearGradient>
+                        </defs>
+                        <circle class="ring-bg" cx="100" cy="100" r="88"></circle>
+                        <circle class="ring-fg" id="ringProgress" cx="100" cy="100" r="88"></circle>
+                    </svg>
+
+                    <div class="ring-center">
+                        <span id="ringPercent">0%</span>
+                        <strong id="result" aria-label="Estimated download time">--</strong>
+                    </div>
+
+                </div>
+
+                <div class="seconds-row" aria-hidden="true">
+                    <span class="approx">≈</span>
+                    <span id="secondsCounter" class="counter">0</span>
+                    <span class="seconds-label">seconds</span>
+                </div>
+
+                <!-- Stats -->
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <span>Download Rate</span>
+                        <strong id="downloadRate">--</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Effective Speed</span>
+                        <strong id="effectiveSpeed">--</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Total Size</span>
+                        <strong id="totalSize">--</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Finish Time</span>
+                        <strong id="finishTime">--</strong>
+                    </div>
+
+                </div>
+
+                <!-- Simulation -->
+
+                <div class="sim" aria-label="Download simulator">
+
+                    <div class="sim-bar" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="sim-fill" id="simFill"></div>
+                    </div>
+
+                    <div class="sim-meta">
+                        <span id="simStatus">Ready</span>
+                        <span id="simRemaining">--</span>
+                    </div>
+
+                    <div class="sim-controls">
+
+                        <button id="simStart" class="btn btn-primary" type="button">Start</button>
+                        <button id="simPause" class="btn" type="button" disabled>Pause</button>
+                        <button id="simResume" class="btn" type="button" disabled>Resume</button>
+                        <button id="simReset" class="btn" type="button" disabled>Reset</button>
+
+                    </div>
+
+                </div>
+
+                <!-- Comparison -->
+
+                <div class="comparison">
+
+                    <div class="group-title">
+                        ⚖️ Speed Comparison
+                        <span class="group-sub">Same file, faster internet</span>
+                    </div>
+
+                    <div class="compare-list" id="comparisonList"></div>
+
+                </div>
+
+                <!-- Actions -->
+
+                <div class="result-actions">
+
+                    <button id="copyResult" class="btn" type="button">📋 Copy result</button>
+                    <button id="shareResult" class="btn" type="button">🔗 Share</button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Hidden file picker (local only, never uploaded) -->
+    <input type="file" id="filePicker" hidden>
+
+</body>
+</html>
